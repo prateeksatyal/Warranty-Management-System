@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #101827;
+  --color-dark-surface: #172235;
+  --color-teal: #0F6B68;
+  --color-teal-hover: #0B5754;
+  --color-bg-warm: #F7F7F4;
+  --color-surface-alt: #F1F3F1;
+  --color-border-subtle: #D9DEDA;
+}
+
+html {
+  scroll-behavior: smooth;
+}

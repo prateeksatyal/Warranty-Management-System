@@ -1,0 +1,50 @@
+import { Link, useLocation } from "react-router-dom";
+import { ShieldCheck } from "lucide-react";
+import Container from "./Container";
+
+export default function Navbar() {
+  const { pathname } = useLocation();
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-[#D9DEDA] bg-white/95 backdrop-blur-sm">
+      <Container className="flex h-16 items-center justify-between">
+        <Link to="/" className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#0F6B68] text-white">
+            <ShieldCheck className="h-5 w-5" />
+          </div>
+          <span className="text-base font-bold tracking-tight text-[#101827]">
+            WarrantyFlow
+          </span>
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[#4B5563]">
+          <a href="/#features" className="hover:text-[#101827] transition-colors">
+            Features
+          </a>
+          <a href="/#how-it-works" className="hover:text-[#101827] transition-colors">
+            How It Works
+          </a>
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          {pathname !== "/login" && (
+            <Link
+              to="/login"
+              className="rounded-md border border-[#D9DEDA] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111827] hover:bg-[#F1F3F1] transition-colors"
+            >
+              Sign In
+            </Link>
+          )}
+          {pathname !== "/register" && (
+            <Link
+              to="/register"
+              className="rounded-md bg-[#0F6B68] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0B5754] transition-colors"
+            >
+              Get Started
+            </Link>
+          )}
+        </div>
+      </Container>
+    </header>
+  );
+}

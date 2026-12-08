@@ -24,6 +24,9 @@ export default function Navbar() {
           <a href="/#how-it-works" className="hover:text-[#101827] transition-colors">
             How It Works
           </a>
+          <Link to="/terms" className="hover:text-[#101827] transition-colors">
+            Terms
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2.5">

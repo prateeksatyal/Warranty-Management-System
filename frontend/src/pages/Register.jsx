@@ -147,6 +147,17 @@ export default function Register() {
                     required
                   />
 
+                  <p className="text-xs text-[#4B5563]">
+                    By creating an account, you agree to our{" "}
+                    <Link
+                      to="/terms"
+                      className="font-semibold text-[#0F6B68] hover:underline"
+                    >
+                      Terms &amp; Conditions
+                    </Link>
+                    .
+                  </p>
+
                   <Button type="submit" className="w-full py-2.5">
                     Create Account
                   </Button>

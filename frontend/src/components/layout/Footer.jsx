@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
 import Container from "./Container";
 
@@ -12,7 +13,12 @@ export default function Footer() {
           <span className="font-semibold text-[#101827]">WarrantyFlow</span>
           <span>— Product Warranty &amp; Repair Tracker</span>
         </div>
-        <p>&copy; {new Date().getFullYear()} WarrantyFlow. All rights reserved.</p>
+        <div className="flex items-center gap-4">
+          <Link to="/terms" className="hover:text-[#101827] transition-colors">
+            Terms &amp; Conditions
+          </Link>
+          <span>&copy; {new Date().getFullYear()} WarrantyFlow. All rights reserved.</span>
+        </div>
       </Container>
     </footer>
   );

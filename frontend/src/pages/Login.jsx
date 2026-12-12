@@ -1,32 +1,44 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ShieldCheck, CheckCircle2, AlertCircle } from "lucide-react";
 import Layout from "../components/layout/Layout";
 import Container from "../components/layout/Container";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import { validateLoginForm } from "../utils/validators";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Login() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     setError("");
-    setSubmitted(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationError = validateLoginForm(form);
     if (validationError) {
       setError(validationError);
       return;
     }
-    // UI-only in Sprint 2 (backend connection will be added in the next sprint)
-    setSubmitted(true);
+
+    setSubmitting(true);
+    setError("");
+    try {
+      await login(form);
+      navigate("/dashboard", { replace: true });
+    } catch (err) {
+      setError(err.message || "Failed to sign in.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -86,15 +98,6 @@ export default function Login() {
                   </div>
                 )}
 
-                {submitted && (
-                  <div className="flex items-center gap-2 rounded-md border border-[#15803D]/30 bg-[#EAF6EC] p-3 text-xs text-[#15803D]">
-                    <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
-                    <span>
-                      Form validated for {form.email}. Backend API integration will be connected next.
-                    </span>
-                  </div>
-                )}
-
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <Input
                     id="email"
@@ -118,8 +121,8 @@ export default function Login() {
                     required
                   />
 
-                  <Button type="submit" className="w-full py-2.5">
-                    Sign In
+                  <Button type="submit" disabled={submitting} className="w-full py-2.5">
+                    {submitting ? "Signing in..." : "Sign In"}
                   </Button>
                 </form>
 

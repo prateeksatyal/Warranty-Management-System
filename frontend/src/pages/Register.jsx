@@ -1,13 +1,17 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ShieldCheck, CheckCircle2, AlertCircle } from "lucide-react";
 import Layout from "../components/layout/Layout";
 import Container from "../components/layout/Container";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import { validateRegisterForm } from "../utils/validators";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Register() {
+  const { register } = useAuth();
+  const navigate = useNavigate();
+
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -15,23 +19,35 @@ export default function Register() {
     confirmPassword: "",
   });
   const [error, setError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
     setError("");
-    setSubmitted(false);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationError = validateRegisterForm(form);
     if (validationError) {
       setError(validationError);
       return;
     }
-    // UI-only in Sprint 2 (backend connection will be added in the next sprint)
-    setSubmitted(true);
+
+    setSubmitting(true);
+    setError("");
+    try {
+      await register({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        password: form.password,
+      });
+      navigate("/login", { replace: true });
+    } catch (err) {
+      setError(err.message || "Failed to create account.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -93,15 +109,6 @@ export default function Register() {
                   </div>
                 )}
 
-                {submitted && (
-                  <div className="flex items-center gap-2 rounded-md border border-[#15803D]/30 bg-[#EAF6EC] p-3 text-xs text-[#15803D]">
-                    <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
-                    <span>
-                      Registration form validated for {form.name}. Backend API integration will be connected next.
-                    </span>
-                  </div>
-                )}
-
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <Input
                     id="name"
@@ -158,8 +165,8 @@ export default function Register() {
                     .
                   </p>
 
-                  <Button type="submit" className="w-full py-2.5">
-                    Create Account
+                  <Button type="submit" disabled={submitting} className="w-full py-2.5">
+                    {submitting ? "Creating account..." : "Create Account"}
                   </Button>
                 </form>
 

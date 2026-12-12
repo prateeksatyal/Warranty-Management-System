@@ -1,9 +1,17 @@
-import { Link, useLocation } from "react-router-dom";
-import { ShieldCheck } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ShieldCheck, LogOut } from "lucide-react";
 import Container from "./Container";
+import { useAuth } from "../../hooks/useAuth";
 
 export default function Navbar() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  const handleLogout = async () => {
+    await logout();
+    navigate("/login", { replace: true });
+  };
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#D9DEDA] bg-white/95 backdrop-blur-sm">
@@ -30,21 +38,42 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          {pathname !== "/login" && (
-            <Link
-              to="/login"
-              className="rounded-md border border-[#D9DEDA] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111827] hover:bg-[#F1F3F1] transition-colors"
-            >
-              Sign In
-            </Link>
-          )}
-          {pathname !== "/register" && (
-            <Link
-              to="/register"
-              className="rounded-md bg-[#0F6B68] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0B5754] transition-colors"
-            >
-              Get Started
-            </Link>
+          {user ? (
+            <>
+              <Link
+                to="/dashboard"
+                className="rounded-md border border-[#D9DEDA] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111827] hover:bg-[#F1F3F1] transition-colors"
+              >
+                Dashboard
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#101827] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#172235] transition-colors cursor-pointer"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span>Sign Out</span>
+              </button>
+            </>
+          ) : (
+            <>
+              {pathname !== "/login" && (
+                <Link
+                  to="/login"
+                  className="rounded-md border border-[#D9DEDA] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111827] hover:bg-[#F1F3F1] transition-colors"
+                >
+                  Sign In
+                </Link>
+              )}
+              {pathname !== "/register" && (
+                <Link
+                  to="/register"
+                  className="rounded-md bg-[#0F6B68] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0B5754] transition-colors"
+                >
+                  Get Started
+                </Link>
+              )}
+            </>
           )}
         </div>
       </Container>

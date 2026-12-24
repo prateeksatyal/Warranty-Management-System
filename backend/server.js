@@ -1,4 +1,5 @@
 import "dotenv/config";
+import path from "path";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -8,6 +9,10 @@ import { errorHandler } from "./src/middleware/errorHandler.js";
 import { initDb } from "./src/config/initDb.js";
 import authRoutes from "./src/routes/authRoutes.js";
 import productRoutes from "./src/routes/productRoutes.js";
+import warrantyRoutes from "./src/routes/warrantyRoutes.js";
+import serviceRoutes from "./src/routes/serviceRoutes.js";
+import categoryRoutes from "./src/routes/categoryRoutes.js";
+import documentRoutes from "./src/routes/documentRoutes.js";
 import adminRoutes from "./src/routes/adminRoutes.js";
 
 const app = express();
@@ -23,6 +28,9 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(logger);
 
+// Serve uploaded profile pictures and documents
+app.use("/uploads", express.static(path.resolve("uploads")));
+
 app.get("/", (req, res) => {
   res.send("WarrantyFlow backend is running");
 });
@@ -36,6 +44,10 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/warranties", warrantyRoutes);
+app.use("/api/services", serviceRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/documents", documentRoutes);
 app.use("/api/admin", adminRoutes);
 
 app.use(notFound);

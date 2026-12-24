@@ -54,46 +54,15 @@ export default function Hero() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-lg border border-[#D9DEDA] bg-[#F7F7F4] p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#D9DEDA] pb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
-                  Coverage Snapshot
-                </span>
-                <span className="rounded bg-[#EAF6EC] px-2 py-0.5 text-[11px] font-semibold text-[#15803D]">
-                  Active
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                <div className="rounded-md border border-[#D9DEDA] bg-white p-3.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-[#101827]">MacBook Pro 14&quot;</span>
-                    <span className="rounded bg-[#EAF6EC] px-2 py-0.5 text-[11px] font-medium text-[#15803D]">
-                      214d left
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-[#6B7280]">AppleCare+ • Serial: C02XYZ9876</p>
-                </div>
-
-                <div className="rounded-md border border-[#D9DEDA] bg-white p-3.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-[#101827]">Dell UltraSharp 27&quot;</span>
-                    <span className="rounded bg-[#FFF5DA] px-2 py-0.5 text-[11px] font-medium text-[#B7791F]">
-                      18d left
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-[#6B7280]">Manufacturer Warranty • Renewal due soon</p>
-                </div>
-
-                <div className="rounded-md border border-[#D9DEDA] bg-white p-3.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-[#101827]">LG Washer WM4000</span>
-                    <span className="rounded bg-[#FDECEC] px-2 py-0.5 text-[11px] font-medium text-[#B42318]">
-                      Expired
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-[#6B7280]">2 service logs • Receipt archived</p>
-                </div>
+            <div className="rounded-lg border border-[#D9DEDA] bg-[#F7F7F4] p-5 space-y-4">
+              <img
+                src="/warranty-hero.svg"
+                alt="WarrantyFlow coverage dashboard preview"
+                className="w-full rounded-md border border-[#D9DEDA] bg-white"
+              />
+              <div className="flex items-center justify-between text-xs text-[#4B5563]">
+                <span className="font-semibold text-[#101827]">Coverage Snapshot</span>
+                <span>Active • Expiring • Archived</span>
               </div>
             </div>
           </div>

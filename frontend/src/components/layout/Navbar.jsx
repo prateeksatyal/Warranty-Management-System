@@ -43,12 +43,20 @@ export default function Navbar() {
               Documents
             </Link>
             {user.role === "admin" && (
-              <Link
-                to="/admin/users"
-                className="font-semibold text-[#0F6B68] hover:underline"
-              >
-                Admin Users
-              </Link>
+              <>
+                <Link
+                  to="/admin/users"
+                  className="font-semibold text-[#0F6B68] hover:underline"
+                >
+                  Admin Users
+                </Link>
+                <Link
+                  to="/admin/categories"
+                  className="font-semibold text-[#0F6B68] hover:underline"
+                >
+                  Categories
+                </Link>
+              </>
             )}
           </nav>
         ) : (

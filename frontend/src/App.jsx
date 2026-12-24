@@ -13,6 +13,7 @@ import Warranties from "./pages/Warranties";
 import Services from "./pages/Services";
 import Documents from "./pages/Documents";
 import AdminUsers from "./pages/AdminUsers";
+import AdminCategories from "./pages/AdminCategories";
 
 export default function App() {
   return (
@@ -82,6 +83,14 @@ export default function App() {
             element={
               <AdminRoute>
                 <AdminUsers />
+              </AdminRoute>
+            }
+          />
+          <Route
+            path="/admin/categories"
+            element={
+              <AdminRoute>
+                <AdminCategories />
               </AdminRoute>
             }
           />

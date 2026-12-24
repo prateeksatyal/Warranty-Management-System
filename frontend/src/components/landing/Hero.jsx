@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, Shield } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Container from "../layout/Container";
 
 export default function Hero() {
@@ -8,11 +8,6 @@ export default function Hero() {
       <Container>
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 rounded border border-[#D9DEDA] bg-[#F1F3F1] px-2.5 py-1 text-xs font-semibold text-[#0F6B68]">
-              <Shield className="h-3.5 w-3.5" />
-              Warranty &amp; Asset Tracking
-            </span>
-
             <h1 className="text-3xl font-bold tracking-tight text-[#101827] sm:text-4xl lg:text-5xl">
               Manage your products, warranties and repair records in one place.
             </h1>
@@ -54,16 +49,12 @@ export default function Hero() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-lg border border-[#D9DEDA] bg-[#F7F7F4] p-5 space-y-4">
+            <div className="overflow-hidden rounded-lg">
               <img
-                src="/warranty-hero.svg"
-                alt="WarrantyFlow coverage dashboard preview"
-                className="w-full rounded-md border border-[#D9DEDA] bg-white"
+                src="/warranty-hero.png"
+                alt="WarrantyFlow Coverage Snapshot showing active and expiring warranties"
+                className="block w-full h-auto"
               />
-              <div className="flex items-center justify-between text-xs text-[#4B5563]">
-                <span className="font-semibold text-[#101827]">Coverage Snapshot</span>
-                <span>Active • Expiring • Archived</span>
-              </div>
             </div>
           </div>
         </div>

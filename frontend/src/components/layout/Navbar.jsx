@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ShieldCheck, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import Container from "./Container";
+import Logo from "../common/Logo";
 import { useAuth } from "../../hooks/useAuth";
 
 export default function Navbar() {
@@ -16,13 +17,12 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-30 border-b border-[#D9DEDA] bg-white/95 backdrop-blur-sm">
       <Container className="flex h-16 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#0F6B68] text-white">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <span className="text-base font-bold tracking-tight text-[#101827]">
-            WarrantyFlow
-          </span>
+        <Link
+          to="/"
+          aria-label="WarrantyFlow Home"
+          className="flex items-center shrink-0"
+        >
+          <Logo variant="navbar" theme="light" />
         </Link>
 
         {user ? (
@@ -43,12 +43,20 @@ export default function Navbar() {
               Documents
             </Link>
             {user.role === "admin" && (
-              <Link
-                to="/admin/users"
-                className="font-semibold text-[#0F6B68] hover:underline"
-              >
-                Admin Users
-              </Link>
+              <>
+                <Link
+                  to="/admin/users"
+                  className="font-semibold text-[#0F6B68] hover:underline"
+                >
+                  Admin Users
+                </Link>
+                <Link
+                  to="/admin/categories"
+                  className="font-semibold text-[#0F6B68] hover:underline"
+                >
+                  Categories
+                </Link>
+              </>
             )}
           </nav>
         ) : (

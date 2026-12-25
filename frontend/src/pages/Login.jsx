@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ShieldCheck, CheckCircle2, AlertCircle } from "lucide-react";
+import { CheckCircle2, AlertCircle } from "lucide-react";
 import Layout from "../components/layout/Layout";
 import Container from "../components/layout/Container";
+import Logo from "../components/common/Logo";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import { validateLoginForm } from "../utils/validators";
@@ -49,14 +50,9 @@ export default function Login() {
             {/* Left Info Panel */}
             <div className="flex flex-col justify-between bg-[#101827] p-8 text-white lg:col-span-5 lg:p-10">
               <div className="space-y-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#0F6B68] text-white">
-                    <ShieldCheck className="h-5 w-5" />
-                  </div>
-                  <span className="text-base font-bold tracking-tight">
-                    WarrantyFlow
-                  </span>
-                </div>
+                <Link to="/" aria-label="WarrantyFlow Home" className="inline-block">
+                  <Logo variant="auth" theme="dark" />
+                </Link>
                 <h1 className="text-2xl font-bold tracking-tight">
                   Welcome back
                 </h1>

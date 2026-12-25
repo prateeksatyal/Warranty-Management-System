@@ -7,12 +7,26 @@ import {
   cookieOptions,
   clearCookieOptions,
 } from "../utils/token.js";
-import { createUser, findByEmail, findById } from "../models/userModel.js";
+import {
+  createUser,
+  findByEmail,
+  findById,
+  updateUserProfile,
+} from "../models/userModel.js";
 
 export async function register(req, res) {
   const error = validateRegister(req.body);
   if (error) {
     throw new AppError(error, 400);
+  }
+
+  const role = req.body.role === "admin" ? "admin" : "user";
+  const profilePicture = req.file
+    ? `/uploads/profiles/${req.file.filename}`
+    : null;
+
+  if (role === "user" && !profilePicture) {
+    throw new AppError("Profile picture is required for standard users", 400);
   }
 
   const name = req.body.name.trim();
@@ -23,7 +37,7 @@ export async function register(req, res) {
   }
 
   const passwordHash = await bcrypt.hash(req.body.password, 10);
-  const user = await createUser(name, email, passwordHash);
+  const user = await createUser(name, email, passwordHash, profilePicture);
   res.status(201).json({ message: "Registered successfully", user });
 }
 
@@ -52,6 +66,8 @@ export async function login(req, res) {
       name: user.name,
       email: user.email,
       role: user.role,
+      profile_picture: user.profile_picture,
+      created_at: user.created_at,
     },
   });
 }
@@ -62,6 +78,16 @@ export async function me(req, res) {
     throw new AppError("User no longer exists", 401);
   }
   res.json({ user });
+}
+
+export async function updateProfile(req, res) {
+  const name = req.body?.name?.trim();
+  const profilePicture = req.file
+    ? `/uploads/profiles/${req.file.filename}`
+    : null;
+
+  const user = await updateUserProfile(req.userId, { name, profilePicture });
+  res.json({ message: "Profile updated", user });
 }
 
 export function logout(req, res) {

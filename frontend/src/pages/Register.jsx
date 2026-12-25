@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ShieldCheck, CheckCircle2, AlertCircle } from "lucide-react";
+import { CheckCircle2, AlertCircle, Upload } from "lucide-react";
 import Layout from "../components/layout/Layout";
 import Container from "../components/layout/Container";
+import Logo from "../components/common/Logo";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import { validateRegisterForm } from "../utils/validators";
@@ -18,11 +19,21 @@ export default function Register() {
     password: "",
     confirmPassword: "",
   });
+  const [profileFile, setProfileFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    setError("");
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setProfileFile(file);
+    setPreviewUrl(URL.createObjectURL(file));
     setError("");
   };
 
@@ -33,15 +44,21 @@ export default function Register() {
       setError(validationError);
       return;
     }
+    if (!profileFile) {
+      setError("Profile picture is required for standard users.");
+      return;
+    }
 
     setSubmitting(true);
     setError("");
     try {
-      await register({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        password: form.password,
-      });
+      const formData = new FormData();
+      formData.append("name", form.name.trim());
+      formData.append("email", form.email.trim());
+      formData.append("password", form.password);
+      formData.append("profile_picture", profileFile);
+
+      await register(formData);
       navigate("/login", { replace: true });
     } catch (err) {
       setError(err.message || "Failed to create account.");
@@ -53,19 +70,14 @@ export default function Register() {
   return (
     <Layout>
       <div className="py-10 sm:py-16">
-        <Container className="max-w-5xl lg:max-w-6xl">
+        <Container className="max-w-6xl">
           <div className="grid min-h-[540px] grid-cols-1 overflow-hidden rounded-lg border border-[#D9DEDA] bg-white lg:grid-cols-12">
             {/* Left Info Panel */}
             <div className="flex flex-col justify-between bg-[#101827] p-8 text-white lg:col-span-5 lg:p-10">
               <div className="space-y-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#0F6B68] text-white">
-                    <ShieldCheck className="h-5 w-5" />
-                  </div>
-                  <span className="text-base font-bold tracking-tight">
-                    WarrantyFlow
-                  </span>
-                </div>
+                <Link to="/" aria-label="WarrantyFlow Home" className="inline-block">
+                  <Logo variant="auth" theme="dark" />
+                </Link>
                 <h1 className="text-2xl font-bold tracking-tight">
                   Create your account
                 </h1>
@@ -92,13 +104,13 @@ export default function Register() {
 
             {/* Right Register Form */}
             <div className="flex flex-col justify-center p-8 lg:col-span-7 lg:p-12">
-              <div className="mx-auto w-full max-w-md space-y-6">
+              <div className="mx-auto w-full max-w-md space-y-5">
                 <div>
                   <h2 className="text-xl font-bold text-[#101827]">
                     Register Account
                   </h2>
                   <p className="mt-1 text-xs text-[#6B7280]">
-                    Fill in your details to get started with WarrantyFlow.
+                    Fill in your details and upload a profile picture.
                   </p>
                 </div>
 
@@ -110,6 +122,32 @@ export default function Register() {
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D9DEDA] bg-[#F1F3F1]">
+                      {previewUrl ? (
+                        <img
+                          src={previewUrl}
+                          alt="Profile preview"
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <Upload className="h-5 w-5 text-[#6B7280]" />
+                      )}
+                    </div>
+                    <div className="flex-1">
+                      <label className="block text-xs font-semibold text-[#111827]">
+                        Profile Picture <span className="text-[#B42318]">*</span>
+                      </label>
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp"
+                        onChange={handleFileChange}
+                        className="mt-1 block w-full text-xs text-[#4B5563] file:mr-3 file:rounded-md file:border file:border-[#D9DEDA] file:bg-[#F1F3F1] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#111827] hover:file:bg-[#D9DEDA]"
+                        required
+                      />
+                    </div>
+                  </div>
+
                   <Input
                     id="name"
                     name="name"

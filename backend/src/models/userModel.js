@@ -65,3 +65,22 @@ export async function findAllUsers() {
   );
   return result.rows;
 }
+
+export async function updateUserRole(id, role) {
+  const result = await pool.query(
+    `UPDATE users
+     SET role = $1
+     WHERE id = $2
+     RETURNING ${PUBLIC_COLUMNS}`,
+    [role, id]
+  );
+  return result.rows[0];
+}
+
+export async function deleteUserById(id) {
+  const result = await pool.query(
+    "DELETE FROM users WHERE id = $1 RETURNING id",
+    [id]
+  );
+  return result.rows[0];
+}

@@ -5,6 +5,7 @@ import {
   logout,
   me,
   updateProfile,
+  changePassword,
 } from "../controllers/authController.js";
 import { protect } from "../middleware/authMiddleware.js";
 import { uploadProfilePicture } from "../middleware/uploadMiddleware.js";
@@ -25,5 +26,6 @@ router.put(
   uploadProfilePicture.single("profile_picture"),
   updateProfile
 );
+router.put("/password", protect, changePassword);
 
 export default router;

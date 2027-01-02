@@ -15,3 +15,11 @@ export function logoutUser() {
 export function getCurrentUser() {
   return api("/auth/me");
 }
+
+export function updateUserProfile(formData) {
+  return api("/auth/profile", { method: "PUT", body: formData });
+}
+
+export function changeUserPassword(payload) {
+  return api("/auth/password", { method: "PUT", body: payload });
+}

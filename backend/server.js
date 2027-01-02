@@ -14,6 +14,7 @@ import serviceRoutes from "./src/routes/serviceRoutes.js";
 import categoryRoutes from "./src/routes/categoryRoutes.js";
 import documentRoutes from "./src/routes/documentRoutes.js";
 import adminRoutes from "./src/routes/adminRoutes.js";
+import dashboardRoutes from "./src/routes/dashboardRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -49,6 +50,7 @@ app.use("/api/services", serviceRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/documents", documentRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

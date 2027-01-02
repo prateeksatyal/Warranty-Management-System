@@ -60,6 +60,18 @@ export async function createDocument({
   return result.rows[0];
 }
 
+export async function updateDocument(id, { docType, productId }) {
+  const result = await pool.query(
+    `UPDATE documents
+     SET doc_type = COALESCE($1, doc_type),
+         product_id = $2
+     WHERE id = $3
+     RETURNING *`,
+    [docType || null, productId || null, id]
+  );
+  return result.rows[0];
+}
+
 export async function deleteDocument(id) {
   const result = await pool.query(
     "DELETE FROM documents WHERE id = $1 RETURNING id",

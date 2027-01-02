@@ -11,7 +11,9 @@ import {
   createUser,
   findByEmail,
   findById,
+  findByIdWithPassword,
   updateUserProfile,
+  updateUserPassword,
 } from "../models/userModel.js";
 
 export async function register(req, res) {
@@ -88,6 +90,30 @@ export async function updateProfile(req, res) {
 
   const user = await updateUserProfile(req.userId, { name, profilePicture });
   res.json({ message: "Profile updated", user });
+}
+
+export async function changePassword(req, res) {
+  const { currentPassword, newPassword } = req.body ?? {};
+  if (!currentPassword || !newPassword) {
+    throw new AppError("Current password and new password are required", 400);
+  }
+  if (newPassword.length < 8) {
+    throw new AppError("New password must be at least 8 characters", 400);
+  }
+
+  const user = await findByIdWithPassword(req.userId);
+  if (!user) {
+    throw new AppError("User not found", 404);
+  }
+
+  const matches = await bcrypt.compare(currentPassword, user.password_hash);
+  if (!matches) {
+    throw new AppError("Current password is incorrect", 401);
+  }
+
+  const passwordHash = await bcrypt.hash(newPassword, 10);
+  await updateUserPassword(req.userId, passwordHash);
+  res.json({ message: "Password updated successfully" });
 }
 
 export function logout(req, res) {

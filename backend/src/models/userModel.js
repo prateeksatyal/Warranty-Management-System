@@ -84,3 +84,19 @@ export async function deleteUserById(id) {
   );
   return result.rows[0];
 }
+
+export async function findByIdWithPassword(id) {
+  const result = await pool.query("SELECT * FROM users WHERE id = $1", [id]);
+  return result.rows[0];
+}
+
+export async function updateUserPassword(id, passwordHash) {
+  const result = await pool.query(
+    `UPDATE users
+     SET password_hash = $1
+     WHERE id = $2
+     RETURNING ${PUBLIC_COLUMNS}`,
+    [passwordHash, id]
+  );
+  return result.rows[0];
+}
